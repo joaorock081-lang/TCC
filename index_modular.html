@@ -926,6 +926,30 @@
       <div class="redacao-controle-card">
         <!-- Barra Moderna de Escolha de Tema & Criação com IA -->
         <div class="redacao-seletor-moderno">
+          <!-- SELETOR DIRETO DE VESTIBULAR ALVO & CRITÉRIOS -->
+          <div class="redacao-vestibular-picker-bar">
+            <div class="vestibular-picker-label">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Banca / Vestibular Alvo:</span>
+            </div>
+            <div class="vestibular-picker-controls">
+              <select id="select-vestibular-redacao" class="select-vestibular-estilizado" onchange="selecionarVestibularRedacao(this.value)">
+                <option value="TODOS">Todos os Vestibulares</option>
+                <option value="ENEM">ENEM (0 a 1000 • 5 Competências Inep)</option>
+                <option value="FUVEST">FUVEST / USP (0 a 50 • Dissertação Filosófica)</option>
+                <option value="UNICAMP">UNICAMP (Gêneros Textuais Diversos)</option>
+                <option value="UNESP">UNESP / VUNESP (0 a 100 • Critérios Vunesp)</option>
+                <option value="FATEC">FATEC (0 a 100 • Centro Paula Souza)</option>
+                <option value="FSA">FSA (0 a 100 • Fundação Santo André)</option>
+                <option value="PUC">PUC (0 a 100 • Pontifícia Univ. Católica)</option>
+              </select>
+              <div class="vestibular-ia-tag">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span id="vestibular-ia-status-desc">O Gemini analisa e corrige conforme os critérios específicos da banca escolhida</span>
+              </div>
+            </div>
+          </div>
+
           <div class="redacao-seletor-top-row">
             <div class="redacao-seletor-info-box">
               <span class="redacao-kicker"><i class="fa-solid fa-bookmark"></i> Proposta Atual Selecionada:</span>
