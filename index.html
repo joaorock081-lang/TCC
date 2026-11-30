@@ -15058,6 +15058,365 @@ body:has(.modal-overlay.active) {
   }
 }
 
+
+/* ==============================================================================
+   CORREÇÃO RESPONSIVA MOBILE DEFINITIVA — ESTUDAMAIS (TCC)
+   Previne vazamento horizontal, ajusta header, barra inferior, modais e widgets
+   ============================================================================== */
+
+/* Bloqueio definitivo de scroll horizontal na página */
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+/* Modal Header Flex Fix - Previne sobreposição de ícone com título */
+.modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.85rem !important;
+  padding: 1.1rem 1.3rem !important;
+  position: relative !important;
+}
+
+.modal-header-icon {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.25rem !important;
+  flex-shrink: 0 !important;
+}
+
+.modal-header-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+.modal-header-text h3 {
+  margin: 0 !important;
+  font-size: 1.12rem !important;
+  line-height: 1.3 !important;
+  word-break: break-word !important;
+}
+
+.modal-header-text p {
+  margin: 0.2rem 0 0 0 !important;
+  font-size: 0.8rem !important;
+  opacity: 0.8 !important;
+  line-height: 1.25 !important;
+}
+
+.modal-btn-close {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Previne colisão do badge '✓ Aberta' com o texto do card */
+.menu-aba-item-card {
+  position: relative !important;
+}
+
+.menu-aba-item-card .menu-item-desc {
+  padding-right: 5.2rem !important;
+  min-width: 0 !important;
+}
+
+.menu-aba-item-card.ativo::after {
+  content: '✓ Aberta' !important;
+  position: absolute !important;
+  right: 0.65rem !important;
+  top: 0.65rem !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  background: var(--primary-accent) !important;
+  color: #fff !important;
+  padding: 0.15rem 0.45rem !important;
+  border-radius: 6px !important;
+  z-index: 2 !important;
+}
+
+/* Botão de menu hamburguer no header (escondido no desktop, ativo no mobile) */
+.btn-header-menu-mobile {
+  display: none !important;
+}
+
+/* ========================================================
+   MEDIA QUERY: SMARTPHONES E TELAS MENORES (<= 768px)
+   ======================================================== */
+@media (max-width: 768px) {
+  html, body {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    padding-bottom: 74px !important; /* Espaço para mobile-bottom-nav */
+  }
+
+  /* 1. CABEÇALHO 2 ANDARES NO MOBILE */
+  .site-header {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+  }
+
+  /* Oculta o 2º andar de abas desktop no mobile - A navegação no mobile é pela barra inferior */
+  .header-andar-inferior {
+    display: none !important;
+  }
+
+  .site-header-2-andares {
+    border-bottom: 1px solid var(--border-light, #e2e8f0) !important;
+  }
+
+  /* 1º andar (Superior): Ajuste compacto e proporcional */
+  .header-andar-superior {
+    padding: 0.4rem 0.6rem !important;
+    gap: 0.4rem !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .brand-logo {
+    gap: 0.45rem !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+  }
+
+  .logo-img-header {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .brand-tagline {
+    display: none !important;
+  }
+
+  .brand-name {
+    font-size: 1.05rem !important;
+  }
+
+  .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    flex-shrink: 1 !important;
+    max-width: calc(100vw - 135px) !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 2px !important;
+    white-space: nowrap !important;
+  }
+
+  .header-actions::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Botão de menu hamburguer exibido no header mobile */
+  .btn-header-menu-mobile {
+    display: inline-flex !important;
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.3) !important;
+  }
+
+  .btn-header-quick-fixo {
+    padding: 0.35rem 0.52rem !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    border-radius: var(--radius-full) !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-header-quick-fixo span {
+    display: none !important;
+  }
+
+  .btn-header-quick-fixo i {
+    font-size: 0.95rem !important;
+    margin: 0 !important;
+  }
+
+  .header-divider-v {
+    display: none !important;
+  }
+
+  .btn-header-theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-header-palette {
+    padding: 0.35rem !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-header-palette span {
+    display: none !important;
+  }
+
+  .header-user-area {
+    flex-shrink: 0 !important;
+  }
+
+  .btn-header-auth {
+    padding: 0.35rem 0.6rem !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    justify-content: center !important;
+    font-size: 0.78rem !important;
+  }
+
+  .btn-header-auth span {
+    display: none !important;
+  }
+
+  /* 2. BARRA DE NAVEGAÇÃO INFERIOR DOCK MOBILE (SEM CORTE E COM ROLAGEM SUAVE) */
+  .mobile-bottom-nav {
+    display: flex !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 0.35rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px)) !important;
+    scrollbar-width: none !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 2500 !important;
+  }
+
+  .mobile-bottom-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .mobile-nav-btn {
+    flex-shrink: 0 !important;
+    min-width: 58px !important;
+    padding: 0.3rem 0.45rem !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-nav-btn i {
+    font-size: 1.05rem !important;
+  }
+
+  .mobile-nav-btn.mobile-nav-btn-todas {
+    color: var(--primary-accent, #38bdf8) !important;
+    font-weight: 700 !important;
+  }
+
+  /* 3. FRASE DO DIA RESPONSIVA */
+  .card-frase-dia {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.65rem !important;
+    padding: 1rem 1.15rem !important;
+  }
+
+  .frase-texto {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+    width: 100% !important;
+  }
+
+  .frase-autor {
+    align-self: flex-end !important;
+    font-size: 0.82rem !important;
+    white-space: normal !important;
+  }
+
+  /* 4. JANELAS FLUTUANTES MÓVEIS (Lousa, Notas, IA, Foco) */
+  .janela-flutuante-widget,
+  .lousa-scratchpad {
+    width: calc(100vw - 20px) !important;
+    max-width: 440px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    top: 62px !important;
+    bottom: auto !important;
+    max-height: calc(100vh - 145px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .janela-flutuante-body {
+    max-height: calc(100vh - 195px) !important;
+  }
+
+  /* 5. WRAPPERS E GRIDS QUE PODERIAM VAZAR */
+  .main-wrapper,
+  .main-container,
+  #app,
+  .aba-conteudo {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .hero-cozy-card {
+    padding: 1.4rem 1.1rem !important;
+  }
+
+  .hero-title {
+    font-size: 1.6rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .search-box-inner {
+    padding: 0.5rem 0.85rem !important;
+  }
+
+  .dashboard-grid-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  .menu-abas-grupos-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-menu-abas-card {
+    width: 96% !important;
+    max-height: 88vh !important;
+  }
+
+  .modal-menu-abas-body {
+    padding: 0.9rem 1rem 1.5rem !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -15082,7 +15441,12 @@ body:has(.modal-overlay.active) {
         </div>
       </div>
 
-      <div class="header-actions">
+            <div class="header-actions">
+        <!-- Botão Menu Todas as Abas no Header (Exclusivo Mobile) -->
+        <button type="button" class="btn-header-quick-fixo btn-header-menu-mobile" onclick="alternarModalMenuAbas()" title="Ver todas as abas e ferramentas (☰)" aria-label="Menu de Abas">
+          <i class="fa-solid fa-bars" style="color: #38bdf8;"></i>
+          <span>Abas</span>
+        </button>
         <!-- Abas Fixas Rápidas: Lousa, Notas, Tutor IA e Foco (Móveis e Flutuantes) -->
         <button type="button" class="btn-header-quick-fixo" onclick="alternarJanelaFlutuante('lousa')" title="Abrir Lousa de Contas & Cálculos Móvel">
           <i class="fa-solid fa-pen-ruler" style="color: #0284c7;"></i>
@@ -17780,6 +18144,10 @@ body:has(.modal-overlay.active) {
     <button class="mobile-nav-btn" data-tab="perfil" onclick="mudarAba('perfil')">
       <i class="fa-solid fa-user-graduate"></i>
       <span>Perfil</span>
+    </button>
+    <button type="button" class="mobile-nav-btn mobile-nav-btn-todas" onclick="alternarModalMenuAbas()" title="Ver todas as abas (☰)">
+      <i class="fa-solid fa-bars"></i>
+      <span>Todas ☰</span>
     </button>
   </nav>
 
@@ -31299,15 +31667,24 @@ function garantirJanelaVisivelNaTela(el) {
   const h = rect.height > 0 ? rect.height : 450;
 
   if (!el.dataset.posicionadaManualmente) {
-    el.style.top = '100px';
-    el.style.right = '2rem';
-    el.style.left = 'auto';
-    el.style.bottom = 'auto';
+    if (winW <= 768) {
+      el.style.top = '62px';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    } else {
+      el.style.top = '100px';
+      el.style.right = '2rem';
+      el.style.left = 'auto';
+      el.style.bottom = 'auto';
+      el.style.transform = 'none';
+    }
   } else {
     let curLeft = el.offsetLeft;
     let curTop = el.offsetTop;
     let left = Math.min(Math.max(10, curLeft), winW - Math.min(w, winW - 20));
-    let top = Math.min(Math.max(65, curTop), winH - 60);
+    let top = Math.min(Math.max(60, curTop), winH - 60);
     el.style.left = left + 'px';
     el.style.top = top + 'px';
     el.style.right = 'auto';

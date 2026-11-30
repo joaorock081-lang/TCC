@@ -65,7 +65,12 @@
         </div>
       </div>
 
-      <div class="header-actions">
+            <div class="header-actions">
+        <!-- Botão Menu Todas as Abas no Header (Exclusivo Mobile) -->
+        <button type="button" class="btn-header-quick-fixo btn-header-menu-mobile" onclick="alternarModalMenuAbas()" title="Ver todas as abas e ferramentas (☰)" aria-label="Menu de Abas">
+          <i class="fa-solid fa-bars" style="color: #38bdf8;"></i>
+          <span>Abas</span>
+        </button>
         <!-- Abas Fixas Rápidas: Lousa, Notas, Tutor IA e Foco (Móveis e Flutuantes) -->
         <button type="button" class="btn-header-quick-fixo" onclick="alternarJanelaFlutuante('lousa')" title="Abrir Lousa de Contas & Cálculos Móvel">
           <i class="fa-solid fa-pen-ruler" style="color: #0284c7;"></i>
@@ -2763,6 +2768,10 @@
     <button class="mobile-nav-btn" data-tab="perfil" onclick="mudarAba('perfil')">
       <i class="fa-solid fa-user-graduate"></i>
       <span>Perfil</span>
+    </button>
+    <button type="button" class="mobile-nav-btn mobile-nav-btn-todas" onclick="alternarModalMenuAbas()" title="Ver todas as abas (☰)">
+      <i class="fa-solid fa-bars"></i>
+      <span>Todas ☰</span>
     </button>
   </nav>
 
