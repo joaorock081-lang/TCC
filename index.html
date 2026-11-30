@@ -14969,6 +14969,95 @@ body:has(.modal-overlay.active) {
   }
 }
 
+/* ========================================================
+   SELETOR DE VESTIBULAR ALVO & CRITÉRIOS NA REDAÇÃO
+   ======================================================== */
+.redacao-vestibular-picker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.vestibular-picker-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+}
+
+.vestibular-picker-label i {
+  color: #38bdf8;
+  font-size: 1.15rem;
+}
+
+.vestibular-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.select-vestibular-estilizado {
+  background: #0b1329;
+  color: #38bdf8;
+  border: 1.5px solid #0284c7;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.select-vestibular-estilizado:focus,
+.select-vestibular-estilizado:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.vestibular-ia-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #cbd5e1;
+  font-size: 0.83rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.vestibular-ia-tag i {
+  color: #c084fc;
+}
+
+@media (max-width: 768px) {
+  .redacao-vestibular-picker-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .vestibular-picker-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .select-vestibular-estilizado {
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -15854,6 +15943,30 @@ body:has(.modal-overlay.active) {
       <div class="redacao-controle-card">
         <!-- Barra Moderna de Escolha de Tema & Criação com IA -->
         <div class="redacao-seletor-moderno">
+          <!-- SELETOR DIRETO DE VESTIBULAR ALVO & CRITÉRIOS -->
+          <div class="redacao-vestibular-picker-bar">
+            <div class="vestibular-picker-label">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Banca / Vestibular Alvo:</span>
+            </div>
+            <div class="vestibular-picker-controls">
+              <select id="select-vestibular-redacao" class="select-vestibular-estilizado" onchange="selecionarVestibularRedacao(this.value)">
+                <option value="TODOS">Todos os Vestibulares</option>
+                <option value="ENEM">ENEM (0 a 1000 • 5 Competências Inep)</option>
+                <option value="FUVEST">FUVEST / USP (0 a 50 • Dissertação Filosófica)</option>
+                <option value="UNICAMP">UNICAMP (Gêneros Textuais Diversos)</option>
+                <option value="UNESP">UNESP / VUNESP (0 a 100 • Critérios Vunesp)</option>
+                <option value="FATEC">FATEC (0 a 100 • Centro Paula Souza)</option>
+                <option value="FSA">FSA (0 a 100 • Fundação Santo André)</option>
+                <option value="PUC">PUC (0 a 100 • Pontifícia Univ. Católica)</option>
+              </select>
+              <div class="vestibular-ia-tag">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span id="vestibular-ia-status-desc">O Gemini analisa e corrige conforme os critérios específicos da banca escolhida</span>
+              </div>
+            </div>
+          </div>
+
           <div class="redacao-seletor-top-row">
             <div class="redacao-seletor-info-box">
               <span class="redacao-kicker"><i class="fa-solid fa-bookmark"></i> Proposta Atual Selecionada:</span>
@@ -27019,12 +27132,61 @@ function calcularLinhasReaisTextarea(textarea) {
   return totalLinhas;
 }
 
+window.selecionarVestibularRedacao = function(vest) {
+  if (!AppState.redacao) AppState.redacao = {};
+  AppState.redacao.vestibularFiltro = vest;
+
+  const selectVest = document.getElementById('select-vestibular-redacao');
+  if (selectVest && selectVest.value !== vest) {
+    selectVest.value = vest;
+  }
+
+  // Sincroniza também o seletor dentro do modal de criação com Gemini
+  const modalVestSelect = document.getElementById('select-tema-custom-vest');
+  if (modalVestSelect && vest !== 'TODOS') {
+    modalVestSelect.value = vest;
+  }
+
+  // Atualiza badge de descrição de status do Gemini
+  const descStatus = document.getElementById('vestibular-ia-status-desc');
+  if (descStatus) {
+    if (vest === 'TODOS') {
+      descStatus.textContent = 'O Gemini analisa e corrige conforme os critérios específicos da banca escolhida';
+    } else {
+      descStatus.textContent = `O Gemini avalia e gera propostas rigorosamente conforme as diretrizes oficiais do ${vest}`;
+    }
+  }
+
+  // Filtra os temas para o select
+  const selectTema = document.getElementById('redacao-select-tema');
+  const todosTemas = (typeof obterTodosTemasRedacao === 'function') ? obterTodosTemasRedacao() : TEMAS_REDACAO_DATA;
+  const temasFiltrados = (vest === 'TODOS') 
+    ? todosTemas 
+    : todosTemas.filter(t => (t.vestibular || '').toUpperCase().includes(vest.toUpperCase()));
+
+  if (selectTema) {
+    selectTema.innerHTML = temasFiltrados.map(t => `
+      <option value="${t.id}">[${t.vestibular}] ${t.titulo}</option>
+    `).join('');
+  }
+
+  // Se o tema atualmente selecionado não pertence a este vestibular, carrega o primeiro da lista filtrada
+  const temaAtual = todosTemas.find(t => t.id === AppState.redacao.temaAtualId);
+  if (vest !== 'TODOS' && (!temaAtual || !(temaAtual.vestibular || '').toUpperCase().includes(vest.toUpperCase()))) {
+    if (temasFiltrados.length > 0) {
+      carregarTemaRedacao(temasFiltrados[0].id);
+    }
+  }
+};
+
 window.inicializarRedacao = function() {
   const selectTema = document.getElementById('redacao-select-tema');
   if (!selectTema) return;
 
+  const todosTemas = (typeof obterTodosTemasRedacao === 'function') ? obterTodosTemasRedacao() : TEMAS_REDACAO_DATA;
+
   // Popula temas disponíveis agrupados por vestibular
-  selectTema.innerHTML = TEMAS_REDACAO_DATA.map(t => `
+  selectTema.innerHTML = todosTemas.map(t => `
     <option value="${t.id}">[${t.vestibular}] ${t.titulo}</option>
   `).join('');
 
@@ -27057,13 +27219,20 @@ window.inicializarRedacao = function() {
   }
 
   // Carrega primeiro tema
-  carregarTemaRedacao(TEMAS_REDACAO_DATA[0].id);
+  carregarTemaRedacao(todosTemas[0].id);
   atualizarStatusUIGemini();
 };
 
 window.carregarTemaRedacao = function(idTema) {
-  const tema = TEMAS_REDACAO_DATA.find(t => t.id === idTema) || TEMAS_REDACAO_DATA[0];
+  const todosTemas = (typeof obterTodosTemasRedacao === 'function') ? obterTodosTemasRedacao() : TEMAS_REDACAO_DATA;
+  const tema = todosTemas.find(t => t.id === idTema) || todosTemas[0];
   AppState.redacao.temaAtualId = tema.id;
+
+  // Atualiza exibição de proposta selecionada no topo
+  const elTextoTemaSelecionado = document.getElementById('redacao-tema-selecionado-texto');
+  if (elTextoTemaSelecionado) {
+    elTextoTemaSelecionado.innerHTML = `<strong>[${tema.vestibular}]</strong> ${tema.titulo}`;
+  }
 
   // Atualiza cabeçalho do tema
   const elVest = document.getElementById('redacao-tema-vestibular');
@@ -31946,15 +32115,51 @@ Retorne OBRIGATORIAMENTE um JSON válido com o seguinte formato:
   temaObj.vestibular = vestibular;
   temaObj.linhasMin = 7;
   temaObj.linhasMax = 30;
-  temaObj.notaMaxima = vestibular === 'ENEM' ? 1000 : 50;
-  temaObj.isCustom = true;
-  temaObj.criterios = [
-    { nome: "C1 - Norma Culta", desc: "Domínio formal da Língua Portuguesa", peso: 200 },
-    { nome: "C2 - Tema e Repertório", desc: "Repertório sociocultural produtivo", peso: 200 },
-    { nome: "C3 - Projeto de Texto", desc: "Defesa articulada de ponto de vista", peso: 200 },
-    { nome: "C4 - Mecanismos Linguísticos", desc: "Coesão inter e intraparágrafos", peso: 200 },
-    { nome: "C5 - Proposta de Intervenção", desc: "Elaboração com os 5 elementos", peso: 200 }
-  ];
+  if (vestibular === 'ENEM') {
+    temaObj.notaMaxima = 1000;
+    temaObj.criterios = [
+      { nome: "C1 - Norma Culta", desc: "Domínio formal da Língua Portuguesa", peso: 200 },
+      { nome: "C2 - Tema e Repertório", desc: "Repertório sociocultural produtivo", peso: 200 },
+      { nome: "C3 - Projeto de Texto", desc: "Defesa articulada de ponto de vista", peso: 200 },
+      { nome: "C4 - Mecanismos Linguísticos", desc: "Coesão inter e intraparágrafos", peso: 200 },
+      { nome: "C5 - Proposta de Intervenção", desc: "Elaboração com os 5 elementos", peso: 200 }
+    ];
+  } else if (vestibular === 'FUVEST') {
+    temaObj.notaMaxima = 50;
+    temaObj.criterios = [
+      { nome: "Desenvolvimento do Tema e Argumentação", desc: "Reflexão crítica, consistência argumentativa e pertinência temática", peso: 20 },
+      { nome: "Estrutura Coesiva e Articulação Textual", desc: "Organização lógica, progressão textual e recursos de coesão", peso: 15 },
+      { nome: "Expressão Escrita e Registro Formal", desc: "Clareza, precisão vocabular e conformidade com a norma culta", peso: 15 }
+    ];
+  } else if (vestibular === 'UNICAMP') {
+    temaObj.notaMaxima = 72;
+    temaObj.criterios = [
+      { nome: "Interlocução e Gênero Textual", desc: "Atendimento estrito ao gênero exigido e interlocutores", peso: 24 },
+      { nome: "Projeto de Texto e Argumentação", desc: "Coerência, clareza e solidez na fundamentação", peso: 24 },
+      { nome: "Coesão e Adequação Linguística", desc: "Mecanismos coesivos, vocabulário e padrão formal", peso: 24 }
+    ];
+  } else if (vestibular === 'FATEC') {
+    temaObj.notaMaxima = 100;
+    temaObj.criterios = [
+      { nome: "Adequação ao Tema e Contexto Tecnológico", desc: "Compreensão da temática e pertinência ao contexto técnico-social", peso: 35 },
+      { nome: "Estrutura Dissertativa e Coerência", desc: "Clareza, encadeamento de ideias e conclusão consistente", peso: 35 },
+      { nome: "Norma Culta e Mecanismos Coesivos", desc: "Gramática, ortografia, pontuação e precisão lexical", peso: 30 }
+    ];
+  } else if (vestibular === 'UNESP' || vestibular === 'VUNESP') {
+    temaObj.notaMaxima = 100;
+    temaObj.criterios = [
+      { nome: "Critério A - Tema", desc: "Abordagem da proposta sem tangenciamento", peso: 30 },
+      { nome: "Critério B - Estrutura e Argumentação", desc: "Gênero dissertativo e progressão argumentativa", peso: 40 },
+      { nome: "Critério C - Coesão e Modalidade", desc: "Norma culta, gramática e conectivos", peso: 30 }
+    ];
+  } else {
+    temaObj.notaMaxima = 100;
+    temaObj.criterios = [
+      { nome: "Pertinência Temática e Argumentativa", desc: "Foco no tema e consistência", peso: 40 },
+      { nome: "Estrutura Textual e Coesão", desc: "Introdução, desenvolvimento e conclusão articulados", peso: 30 },
+      { nome: "Domínio da Norma Padrão", desc: "Correção gramatical e precisão vocabular", peso: 30 }
+    ];
+  }
 
   temaGeradoEmEspera = temaObj;
 
